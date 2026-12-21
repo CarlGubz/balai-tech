@@ -61,7 +61,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 # PostgreSQL via DATABASE_URL, e.g. postgres://balai:balai@localhost:5432/balai_tech
 DATABASES = {
     "default": dj_database_url.config(
-        default="postgres://balai:balai@localhost:5432/balai_tech",
+        # default="postgres://balai:balai@localhost:5432/balai_tech",
+        default="postgres://postgres:common@localhost:5432/balai_tech",
         conn_max_age=600,
     )
 }
