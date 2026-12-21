@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers.
+# Vite puts content-hashed files in /assets, so they can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

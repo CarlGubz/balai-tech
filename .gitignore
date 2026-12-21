@@ -5,4 +5,5 @@ __pycache__/
 .env
 staticfiles/
 *.sqlite3
-backend/.venv/*
+backend/.venv/
+*.tsbuildinfo

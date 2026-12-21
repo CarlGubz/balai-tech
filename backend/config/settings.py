@@ -3,8 +3,13 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Local development: read backend/.env if it exists. Real environment variables win.
+# In production (Render) there is no .env file; values come from the dashboard.
+load_dotenv(BASE_DIR / ".env")
 
 
 def env_list(name: str, default: str = "") -> list[str]:
@@ -14,6 +19,11 @@ def env_list(name: str, default: str = "") -> list[str]:
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-me")
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+
+# Render sets this to the service's own hostname (e.g. balai-tech-api.onrender.com).
+RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -59,11 +69,14 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # PostgreSQL via DATABASE_URL, e.g. postgres://balai:balai@localhost:5432/balai_tech
+# Put your own local URL in backend/.env rather than changing this default.
+# conn_health_checks drops connections that died while the database was idle
+# (Neon suspends its free compute after a few minutes without queries).
 DATABASES = {
     "default": dj_database_url.config(
-        # default="postgres://balai:balai@localhost:5432/balai_tech",
-        default="postgres://postgres:common@localhost:5432/balai_tech",
+        default="postgres://balai:balai@localhost:5432/balai_tech",
         conn_max_age=600,
+        conn_health_checks=True,
     )
 }
 
