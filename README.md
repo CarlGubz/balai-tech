@@ -22,7 +22,8 @@ balai-tech-web/
 │   ├── config/              settings, urls, wsgi
 │   └── portfolio/           models, API views, admin, seed command, tests
 ├── frontend/                React + TypeScript site
-│   ├── src/components/      Header, Hero, About, Services, Projects, Clients, Contact, Footer
+│   ├── src/components/      Header, Hero, About, Services, Projects, Process, Clients, Contact, Footer
+│   ├── src/theme.ts         light/dark theme hook (toggle in the header, saved per browser)
 │   └── public/_headers      Cloudflare Pages caching/security headers
 ├── docker-compose.yml       db + backend + frontend
 └── render.yaml              Render Blueprint for the Django API

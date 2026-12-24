@@ -4,11 +4,15 @@ interface MarkProps {
   title?: string;
 }
 
-/** The BALAI Tech mark: a house holding a </> code symbol. */
+/**
+ * The BALAI Tech mark: a house holding a </> code symbol.
+ * Colors come from theme tokens, so the mark adapts to light and dark mode.
+ */
 export function Mark({ size = 40, inverted = false, title }: MarkProps) {
-  const house = inverted ? "var(--cream)" : "var(--green)";
-  const glyph = inverted ? "var(--green)" : "var(--cream)";
-  const slash = inverted ? "var(--amber)" : "var(--amber-light)";
+  const v = inverted ? "-inv" : "";
+  const house = `var(--mark-house${v})`;
+  const glyph = `var(--mark-glyph${v})`;
+  const slash = `var(--mark-slash${v})`;
   const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" {...a11y}>
@@ -19,9 +23,9 @@ export function Mark({ size = 40, inverted = false, title }: MarkProps) {
   );
 }
 
-export function Wordmark({ inverted = false }: { inverted?: boolean }) {
+export function Wordmark() {
   return (
-    <span className={`wordmark${inverted ? " wordmark--inverted" : ""}`}>
+    <span className="wordmark">
       <span className="wordmark__balai">BALAI</span>
       <span className="wordmark__tech">Tech</span>
     </span>

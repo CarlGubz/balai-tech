@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import type { Service } from "../types";
-import { ServiceIcon } from "./Icons";
+import { ArrowIcon, CheckIcon, ServiceIcon } from "./Icons";
+import { SectionHeading } from "./SectionHeading";
 
 interface Props {
   services: Service[];
@@ -8,26 +10,38 @@ interface Props {
 
 export function Services({ services, onDiscuss }: Props) {
   return (
-    <section className="section section--tinted" id="services" aria-labelledby="services-title">
+    <section className="section section--soft" id="services" aria-labelledby="services-title">
       <div className="container">
-        <p className="eyebrow">Services</p>
-        <h2 id="services-title">What we build</h2>
+        <SectionHeading
+          id="services-title"
+          eyebrow="Services"
+          title="What we build"
+          lead="Three focused practices, one team. Every engagement is designed, built and shipped end to end."
+        />
         <div className="services">
-          {services.map((s) => (
-            <article key={s.slug} className="card service">
-              <div className="service__icon">
-                <ServiceIcon slug={s.slug} />
+          {services.map((s, i) => (
+            <article key={s.slug} className="card card--interactive service" data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
+              <div className="service__top">
+                <div className="icon-tile">
+                  <ServiceIcon slug={s.slug} size={26} />
+                </div>
+                <span className="service__index">0{i + 1}</span>
               </div>
               <h3>{s.title}</h3>
-              <p>{s.summary}</p>
+              <p className="muted">{s.summary}</p>
               <ul className="checklist">
                 {s.capabilities.map((c) => (
-                  <li key={c}>{c}</li>
+                  <li key={c}>
+                    <span className="checklist__mark">
+                      <CheckIcon size={12} />
+                    </span>
+                    {c}
+                  </li>
                 ))}
               </ul>
               {s.note && <p className="service__note">{s.note}</p>}
-              <button className="btn btn--link" onClick={() => onDiscuss(s.slug)}>
-                Discuss a {s.title.split(":")[0].split(" ")[0]} project
+              <button type="button" className="btn btn--link service__cta" onClick={() => onDiscuss(s.slug)}>
+                Discuss a {s.title.split(":")[0].split(" ")[0]} project <ArrowIcon size={16} />
               </button>
             </article>
           ))}

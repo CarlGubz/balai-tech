@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Project, Service } from "../types";
+import { ArrowIcon, ArrowUpRightIcon, ServiceIcon, StarIcon } from "./Icons";
+import { SectionHeading } from "./SectionHeading";
 
 interface Props {
   projects: Project[];
@@ -15,30 +17,36 @@ export function Projects({ projects, services, onDiscuss }: Props) {
   );
   const activeService = services.find((s) => s.slug === filter);
 
+  const tabs = [{ slug: "all", title: "All", count: projects.length }, ...services.map((s) => ({ slug: s.slug, title: s.title, count: s.project_count }))];
+
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
       <div className="container">
-        <p className="eyebrow">Projects</p>
-        <h2 id="projects-title">Our work</h2>
+        <SectionHeading
+          id="projects-title"
+          eyebrow="Projects"
+          title="Our work"
+          lead="Products we've shipped and are building now, across engineering, finance and AI."
+        />
 
-        <div className="tabs" role="group" aria-label="Filter projects by service">
-          <button className={`tab${filter === "all" ? " tab--active" : ""}`} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
-            All <span className="tab__count">{projects.length}</span>
-          </button>
-          {services.map((s) => (
+        <div className="segmented" role="group" aria-label="Filter projects by service" data-reveal>
+          {tabs.map((t) => (
             <button
-              key={s.slug}
-              className={`tab${filter === s.slug ? " tab--active" : ""}`}
-              aria-pressed={filter === s.slug}
-              onClick={() => setFilter(s.slug)}
+              key={t.slug}
+              type="button"
+              className={`segmented__item${filter === t.slug ? " segmented__item--active" : ""}`}
+              aria-pressed={filter === t.slug}
+              onClick={() => setFilter(t.slug)}
             >
-              {s.title} <span className="tab__count">{s.project_count}</span>
+              {t.title}
+              <span className="segmented__count">{t.count}</span>
             </button>
           ))}
         </div>
 
         {visible.length === 0 ? (
           <div className="empty card">
+            <div className="icon-tile icon-tile--soft">{activeService && <ServiceIcon slug={activeService.slug} size={26} />}</div>
             <h3>Nothing public here yet</h3>
             <p>
               {activeService
@@ -46,20 +54,33 @@ export function Projects({ projects, services, onDiscuss }: Props) {
                 : "Projects will appear here soon."}
             </p>
             {activeService && (
-              <button className="btn btn--primary" onClick={() => onDiscuss(activeService.slug)}>
-                Tell us about your project
+              <button type="button" className="btn btn--primary" onClick={() => onDiscuss(activeService.slug)}>
+                Tell us about your project <ArrowIcon size={16} />
               </button>
             )}
           </div>
         ) : (
-          <div className="projects">
+          <div className="projects" key={filter}>
             {visible.map((p) => (
-              <article key={p.slug} className={`card project${p.is_featured ? " project--featured" : ""}`}>
+              <article key={p.slug} className={`card card--interactive project${p.is_featured ? " project--featured" : ""}`}>
                 <div className="project__meta">
-                  <span className="project__service">{p.service_title}</span>
-                  <span className={`badge badge--${p.status}`}>{p.status_label}</span>
+                  <span className="project__service">
+                    <ServiceIcon slug={p.service} size={16} />
+                    {p.service_title}
+                  </span>
+                  <span className={`badge badge--${p.status}`}>
+                    <span className="badge__dot" aria-hidden="true" />
+                    {p.status_label}
+                  </span>
                 </div>
-                <h3>{p.title}</h3>
+                <h3 className="project__title">
+                  {p.title}
+                  {p.is_featured && (
+                    <span className="featured-tag">
+                      <StarIcon size={11} /> Featured
+                    </span>
+                  )}
+                </h3>
                 <p className="project__summary">{p.summary}</p>
                 {p.description && <p className="project__desc">{p.description}</p>}
                 {p.tech_stack.length > 0 && (
@@ -70,11 +91,13 @@ export function Projects({ projects, services, onDiscuss }: Props) {
                   </ul>
                 )}
                 <div className="project__footer">
-                  {p.client_name && <span className="muted">Client: {p.client_name}</span>}
-                  {p.year && <span className="muted">{p.year}</span>}
+                  <span className="project__info">
+                    {p.client_name && <span>Client: {p.client_name}</span>}
+                    {p.year && <span>{p.year}</span>}
+                  </span>
                   {p.link && (
-                    <a href={p.link} target="_blank" rel="noreferrer">
-                      View project
+                    <a className="project__link" href={p.link} target="_blank" rel="noreferrer">
+                      View project <ArrowUpRightIcon />
                     </a>
                   )}
                 </div>

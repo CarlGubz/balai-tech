@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api, ApiError } from "../api";
 import type { Company, InquiryInput, Service } from "../types";
+import { ArrowIcon, CheckIcon, ClockIcon, MailIcon, PinIcon } from "./Icons";
 
 interface Props {
   company: Company;
@@ -43,47 +44,99 @@ export function Contact({ company, services, presetService }: Props) {
     }
   }
 
+  const hasError = (name: string) => !!errors[name]?.length;
   const fieldError = (name: string) =>
-    errors[name]?.length ? (
+    hasError(name) ? (
       <span className="field__error" id={`${name}-error`}>
         {errors[name].join(" ")}
       </span>
     ) : null;
 
   return (
-    <section className="section section--tinted" id="contact" aria-labelledby="contact-title">
+    <section className="section section--soft" id="contact" aria-labelledby="contact-title">
       <div className="container contact">
-        <div>
+        <div className="contact__intro" data-reveal>
           <p className="eyebrow">Contact</p>
-          <h2 id="contact-title">Let's build something</h2>
-          <p>Tell us what you need: a CAD/CAM/CAE tool, a trading EA, or a web or AI app. We'll reply with next steps.</p>
-          {company.email && (
-            <p>
-              Or email us at <a href={`mailto:${company.email}`}>{company.email}</a>
-            </p>
-          )}
+          <h2 id="contact-title">
+            Let's build <span className="gradient-text">something</span>
+          </h2>
+          <p className="section-head__lead">
+            Tell us what you need: a CAD/CAM/CAE tool, a trading EA, or a web or AI app. We'll reply with next steps.
+          </p>
+          <ul className="contact__info">
+            {company.email && (
+              <li>
+                <span className="icon-tile icon-tile--sm icon-tile--soft">
+                  <MailIcon size={18} />
+                </span>
+                <span>
+                  <span className="contact__label">Email</span>
+                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                </span>
+              </li>
+            )}
+            {company.location && (
+              <li>
+                <span className="icon-tile icon-tile--sm icon-tile--soft">
+                  <PinIcon size={18} />
+                </span>
+                <span>
+                  <span className="contact__label">Based in</span>
+                  {company.location}, working with clients anywhere
+                </span>
+              </li>
+            )}
+            <li>
+              <span className="icon-tile icon-tile--sm icon-tile--soft">
+                <ClockIcon size={18} />
+              </span>
+              <span>
+                <span className="contact__label">What happens next</span>
+                We read every message and reply with next steps
+              </span>
+            </li>
+          </ul>
         </div>
 
-        <form className="card form" onSubmit={submit} noValidate>
+        <form className="card form" onSubmit={submit} noValidate data-reveal>
           <div className="form__row">
             <label className="field">
-              <span>Name</span>
-              <input required value={form.name} onChange={update("name")} autoComplete="name" aria-describedby="name-error" />
+              <span className="field__label">Name</span>
+              <input
+                required
+                value={form.name}
+                onChange={update("name")}
+                autoComplete="name"
+                placeholder="Juan dela Cruz"
+                aria-invalid={hasError("name") || undefined}
+                aria-describedby="name-error"
+              />
               {fieldError("name")}
             </label>
             <label className="field">
-              <span>Email</span>
-              <input required type="email" value={form.email} onChange={update("email")} autoComplete="email" aria-describedby="email-error" />
+              <span className="field__label">Email</span>
+              <input
+                required
+                type="email"
+                value={form.email}
+                onChange={update("email")}
+                autoComplete="email"
+                placeholder="you@company.com"
+                aria-invalid={hasError("email") || undefined}
+                aria-describedby="email-error"
+              />
               {fieldError("email")}
             </label>
           </div>
           <div className="form__row">
             <label className="field">
-              <span>Company (optional)</span>
-              <input value={form.company} onChange={update("company")} autoComplete="organization" />
+              <span className="field__label">
+                Company <span className="field__optional">optional</span>
+              </span>
+              <input value={form.company} onChange={update("company")} autoComplete="organization" placeholder="Company name" />
             </label>
             <label className="field">
-              <span>Service</span>
+              <span className="field__label">Service</span>
               <select value={form.service} onChange={update("service")}>
                 <option value="">Not sure yet</option>
                 {services.map((s) => (
@@ -95,18 +148,35 @@ export function Contact({ company, services, presetService }: Props) {
             </label>
           </div>
           <label className="field">
-            <span>Project details</span>
-            <textarea required rows={5} value={form.message} onChange={update("message")} aria-describedby="message-error" />
+            <span className="field__label">Project details</span>
+            <textarea
+              required
+              rows={5}
+              value={form.message}
+              onChange={update("message")}
+              placeholder="What are you building, who is it for, and when do you need it?"
+              aria-invalid={hasError("message") || undefined}
+              aria-describedby="message-error"
+            />
             {fieldError("message")}
           </label>
           <label className="honeypot" aria-hidden="true">
             Website
             <input tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")} />
           </label>
-          <button className="btn btn--primary" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Send message"}
+          <button className="btn btn--primary btn--lg btn--block" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? (
+              <>
+                <span className="spinner" aria-hidden="true" /> Sending…
+              </>
+            ) : (
+              <>
+                Send message <ArrowIcon />
+              </>
+            )}
           </button>
           <p className={`form__status form__status--${status}`} role="status" aria-live="polite">
+            {status === "sent" && <CheckIcon size={16} />}
             {status === "sent" || status === "error" ? message : ""}
           </p>
         </form>
