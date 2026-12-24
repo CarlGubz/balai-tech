@@ -9,7 +9,7 @@ projects filtered by service, clients, and a contact form that saves inquiries.
 | Frontend | React 18 + TypeScript, Vite                              |
 | Backend  | Django 5.2 + Django REST Framework                       |
 | Database | PostgreSQL 16                                            |
-| Deploy   | Free: Cloudflare Pages + Render + Neon · Self-hosted: Docker Compose |
+| Deploy   | Free: Cloudflare Pages + Render + Neon · [Vercel](docs/deploy-vercel.md) + Render + Neon · Self-hosted: Docker Compose |
 
 All content (company text, services, projects, clients) lives in PostgreSQL and is edited in the
 Django admin, so you never need to touch code to update the site.
@@ -24,7 +24,9 @@ balai-tech-web/
 ├── frontend/                React + TypeScript site
 │   ├── src/components/      Header, Hero, About, Services, Projects, Process, Clients, Contact, Footer
 │   ├── src/theme.ts         light/dark theme hook (toggle in the header, saved per browser)
-│   └── public/_headers      Cloudflare Pages caching/security headers
+│   ├── public/_headers      Cloudflare Pages caching/security headers
+│   └── vercel.json          Vercel caching/security headers
+├── docs/deploy-vercel.md    Deploying the frontend to Vercel
 ├── docker-compose.yml       db + backend + frontend
 └── render.yaml              Render Blueprint for the Django API
 ```
@@ -140,6 +142,9 @@ The frontend calls the API directly using `VITE_API_URL`, so the API allows the 
 CORS. The Django admin is served by Render at `https://<your-api>.onrender.com/admin/`.
 
 Free-tier limits change from time to time, so check each provider's pricing page.
+
+Prefer **Vercel** for the frontend? Follow steps 1–3 below for the database and API, then
+[docs/deploy-vercel.md](docs/deploy-vercel.md) instead of step 4.
 
 ### Before you start
 
