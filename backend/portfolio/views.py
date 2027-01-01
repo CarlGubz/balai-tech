@@ -5,6 +5,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .models import Client, CompanyProfile, Project, Service
+from .notifications import notify_new_inquiry
 from .serializers import (
     ClientSerializer,
     CompanyProfileSerializer,
@@ -53,8 +54,12 @@ class ClientViewSet(viewsets.ReadOnlyModelViewSet):
 
 class InquiryCreateView(mixins.CreateModelMixin, generics.GenericAPIView):
     serializer_class = InquirySerializer
+    authentication_classes = []  # public form: ignore admin login cookies, which would require a CSRF token
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "inquiries"
+
+    def perform_create(self, serializer):
+        notify_new_inquiry(serializer.save())
 
     def post(self, request, *args, **kwargs):
         response = self.create(request, *args, **kwargs)

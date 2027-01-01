@@ -112,6 +112,17 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {"inquiries": "5/hour"},
 }
 
+# Email alerts for new inquiries. Skipped unless EMAIL_HOST_USER and INQUIRY_NOTIFY_EMAIL are set.
+# Gmail needs an app password. Render's free plan blocks SMTP ports 25, 465 and 587.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 10
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = f"BALAI Tech <{EMAIL_HOST_USER}>"
+INQUIRY_NOTIFY_EMAIL = os.environ.get("INQUIRY_NOTIFY_EMAIL", "")
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
