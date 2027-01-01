@@ -77,11 +77,9 @@
   --shadow-lg: 0 2px 6px rgb(15 33 28 / 0.05), 0 24px 56px -12px rgb(15 33 28 / 0.22);
 
   --mark-house: #0f3d33;
-  --mark-glyph: #f6f3ec;
-  --mark-slash: #e8a04f;
+  --mark-light: #e8a04f;
   --mark-house-inv: #f6f3ec;
-  --mark-glyph-inv: #0f3d33;
-  --mark-slash-inv: #b8621b;
+  --mark-light-inv: #b8621b;
 
   color-scheme: light;
 }
@@ -136,9 +134,8 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.5);
   --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.4), 0 24px 56px -12px rgb(0 0 0 / 0.7);
 
-  --mark-house: #1f6b58;
-  --mark-glyph: #f6f3ec;
-  --mark-slash: #e8a04f;
+  --mark-house: #f4f2ec;
+  --mark-light: #e8a04f;
 
   color-scheme: dark;
 }
@@ -385,8 +382,8 @@ img { max-width: 100%; }
   font-size: 1.3rem;
   line-height: 1;
 }
-.wordmark__balai { font-weight: 700; color: var(--heading); letter-spacing: 0.02em; }
-.wordmark__tech { font-family: var(--mono); font-weight: 500; color: var(--accent); letter-spacing: -0.02em; }
+.wordmark__balai { font-weight: 700; color: var(--heading); letter-spacing: 0; }
+.wordmark__tech { font-weight: 500; color: var(--text-muted); }
 
 .nav { display: flex; align-items: center; }
 .nav__links {

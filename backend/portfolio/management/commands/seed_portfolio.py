@@ -10,9 +10,9 @@ from portfolio.models import CompanyProfile, Project, Service
 
 COMPANY = {
     "name": "BALAI Tech",
-    "tagline": "Your software house",
+    "tagline": "The house of software",
     "description": (
-        "BALAI Tech is a Philippine software house that builds web apps, desktop tools and AI systems "
+        "BALAI Tech is a Philippine software company that builds web apps, desktop tools and AI systems "
         "for engineering, finance and growing businesses. We design, build and ship full-stack products "
         "end to end, from the database to the interface, with AI built in where it actually helps."
     ),

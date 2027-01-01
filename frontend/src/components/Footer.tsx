@@ -18,7 +18,7 @@ export function Footer({ company, services }: Props) {
               <Mark size={32} />
               <Wordmark />
             </a>
-            <p className="muted">{company?.meaning || "Your software house."}</p>
+            <p className="muted">{company?.meaning || "The house of software."}</p>
           </div>
 
           <nav aria-label="Footer">

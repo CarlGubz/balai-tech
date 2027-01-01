@@ -35,10 +35,10 @@ export function Hero({ company, services }: Props) {
 
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="pill">
+          {/* <p className="pill">
             <span className="pill__dot" aria-hidden="true" />
             {company.location ? `${company.location}-based software house` : company.name}
-          </p>
+          </p> */}
           <h1 className="hero__title">
             <Tagline text={company.tagline || company.name} />
           </h1>
