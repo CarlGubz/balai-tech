@@ -9,7 +9,7 @@ projects filtered by service, clients, and a contact form that saves inquiries.
 | Frontend | React 18 + TypeScript, Vite                              |
 | Backend  | Django 5.2 + Django REST Framework                       |
 | Database | PostgreSQL 16                                            |
-| Deploy   | Free: Cloudflare Pages + Render + Neon · [Vercel](docs/deploy-vercel.md) + Render + Neon · Self-hosted: Docker Compose |
+| Deploy   | Free: Cloudflare Pages + Render + Neon · [Vercel](docs/deploy-vercel.md) + Render + Neon · Self-hosted: [VPS](docs/deploy-vps.md) |
 
 All content (company text, services, projects, clients) lives in PostgreSQL and is edited in the
 Django admin, so you never need to touch code to update the site.
@@ -27,6 +27,7 @@ balai-tech-web/
 │   ├── public/_headers      Cloudflare Pages caching/security headers
 │   └── vercel.json          Vercel caching/security headers
 ├── docs/deploy-vercel.md    Deploying the frontend to Vercel
+├── docs/deploy-vps.md       Deploying everything to an Ubuntu VPS
 ├── docker-compose.yml       db + backend + frontend
 └── render.yaml              Render Blueprint for the Django API
 ```
@@ -298,7 +299,5 @@ branches get Pages preview URLs; Render only deploys `main`.
 
 ## Self-hosting with Docker Compose
 
-`docker compose up --build` (see above) also works on any VPS. Before going live that way, set
-`DJANGO_SECRET_KEY` to a long random value, keep `DJANGO_DEBUG=false`, add your domain to
-`DJANGO_ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`, change the Postgres password in
-`docker-compose.yml`, put HTTPS in front (for example Caddy), and schedule database backups.
+To run the whole site on your own server, follow [docs/deploy-vps.md](docs/deploy-vps.md) (Ubuntu 26.04 LTS).
+Don't use `docker-compose.yml` there as is: it is set up for local use.
